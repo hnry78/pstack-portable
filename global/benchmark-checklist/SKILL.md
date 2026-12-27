@@ -37,3 +37,10 @@ For a quick ballpark the user asked for, one run is enough. Still check question
 
 - Vet the **Perf issue** playbook's baseline before the playbook plans from it, and every number after that.
 - Vet the **Hillclimb** playbook's harness before it is frozen. The frozen harness then prints error and work counts, so each keep-or-revert checks questions 4 and 7 for free.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.

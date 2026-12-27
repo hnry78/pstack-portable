@@ -14,3 +14,12 @@ If their description could name more than one problem, first list the two or thr
 4. Rewrite their description with the new words.
 
 Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+
+Present every expert term in `中文（English）` bilingual format with plain Chinese explanations, and rewrite the operator's description in Chinese while retaining the exact canonical English terms in parentheses.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.

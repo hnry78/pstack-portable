@@ -13,3 +13,10 @@ When two or more fixes that share one premise have failed the same gate, suspect
 - If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
 Do not start the next fix before the premise is written down and tested.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.

@@ -19,3 +19,10 @@ Spawn one read-only subagent (using your host's research/explore subagent tool) 
 ## 2. Present
 
 Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.

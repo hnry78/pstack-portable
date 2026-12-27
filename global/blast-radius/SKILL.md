@@ -48,3 +48,10 @@ Step 4 is usually one small script that imports the same library the app ships a
 Write it through `unslop`, cite real code, and strip anything private before it goes anywhere public.
 
 **Reply:** the writeup above, with the one safety fact either proven or marked unproven.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.

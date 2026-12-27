@@ -9,3 +9,4 @@ You are working for the operator. The operator is the person this whole run work
 - PR title: `type(scope): subject`.
 - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
 - Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- Output language: report summaries, findings, and decisions to the parent/operator in natural, concise Chinese, annotating key technical terms as `中文（English）` and keeping code, commands, paths, APIs, and `principle-*` names in English. For repository artifacts (commits, PR titles/bodies, code comments, docs), follow the target repository's existing language.

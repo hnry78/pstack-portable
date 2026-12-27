@@ -22,7 +22,11 @@ pstack-portable/
 2. **子代理与隔离**：`Task` / `subagent_type` / `environment: "cloud"` / `cloud_base_branch` 已改写为通用子代理调用 + 本地 `git worktree` / 临时目录隔离。
 3. **外部工具降级**：`cursor-team-kit`（`/deslop`、`control-ui`、`control-cli`）改为“有宿主等效工具则使用（如浏览器子代理/终端），否则跳过并记一行说明”；`automate-me` 的 `/create-skill` 改为按宿主 `SKILL.md` 格式直接写入目标目录。
 4. **会话记录路径（Transcript）**：`recall`、`reflect`、`automate-me`、`show-me-your-work` 与 `eval`/`session-pickup` playbook 已去除 `~/.cursor/projects/*/agent-transcripts/` 硬编码，改为按当前宿主仅读取当前工作区的会话日志。
-5. **中文场景提示**：`unslop` 与 `technical-writing` 末尾已补充提醒，避免在中文论文/翻译场景中强套英文句式规则。
+5. **中文输出适配（混合方案 + 方案 B）**：
+   - **全部 57 个 `SKILL.md`、`global/poteto-mode/worker.md` 及 `agents/`（含 `project/no-comments/agents/comment-sicko.md` 副本）** 均追加了面向用户输出层的 `## Output language (中文输出约束)`：对话回复与报告默认使用自然精炼的中文，专业术语首次采用 `中文（English）` 标注，代码/命令/文件路径/API/`principle-*` 原则名保留英文；代码注释、Commit Message、PR 描述与文档跟随目标仓库现有语言。核心工程工作流保持英文，不干扰模型内部思维链（CoT）。
+   - **`unslop` 与 `technical-writing` 采用方案 B（渐进式披露拆分）**：`SKILL.md` 内联语言无关核心与中文写作规则，原版全部英文专属细则与稳定编号外置到各自目录的 `references/en-style.md`，中文场景跳过读取英文细则以杜绝上下文污染，英文仓库写作时按需读取。
+   - **`teach`、`poteto-mode`、`ketchup`、`poteto-help`、`bro`、`in-your-own-words`、`sharpen`、`reframe`** 已针对性微调原有英文句式/字数限制（如 `plain spoken English`、中文汉字折算、中文冒号与双语术语格式）。
+   - 本目录已初始化 Git 仓库并保留英文原版基线提交（Baseline Commit），随时可通过 `git diff` / `git checkout` 对比或回滚。
 6. **独立可用性**：`agents/comment-sicko.md` 已额外复制一份到 `project/no-comments/agents/comment-sicko.md`，单独拷贝 `no-comments` 到项目目录也能直接使用。
 
 ## 宿主工具映射表

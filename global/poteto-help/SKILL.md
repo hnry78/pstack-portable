@@ -164,4 +164,11 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 
 ## Reply
 
-Lead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.
+Lead with the answer in concise Chinese (including any skill map or comparison table). Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits (written in Chinese by default, keeping slash commands like `/poteto-mode` in English), then the link to that file. Keep it short unless the user asked for the whole map.
+
+## Output language (中文输出约束)
+
+- Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
+- Keep code identifiers, CLI commands, file paths, API names, skill names (e.g., `/poteto-mode`), and principle names (e.g., `principle-prove-it-works`) in English.
+- On the first or key mention of a technical term, annotate it as `中文（English）`.
+- For repository artifacts (commit messages, PR descriptions, code comments, and docs), follow the target repository's existing language.
