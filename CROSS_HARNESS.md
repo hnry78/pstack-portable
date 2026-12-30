@@ -28,6 +28,7 @@ pstack-portable/
    - **`teach`、`poteto-mode`、`ketchup`、`poteto-help`、`bro`、`in-your-own-words`、`sharpen`、`reframe`** 已针对性微调原有英文句式/字数限制（如 `plain spoken English`、中文汉字折算、中文冒号与双语术语格式）。
    - 本目录已初始化 Git 仓库并保留英文原版基线提交（Baseline Commit），随时可通过 `git diff` / `git checkout` 对比或回滚。
 6. **独立可用性**：`agents/comment-sicko.md` 已额外复制一份到 `project/no-comments/agents/comment-sicko.md`，单独拷贝 `no-comments` 到项目目录也能直接使用。
+7. **入口 Skill / Rule 调用追踪（偏序哈斯图 + 单用速查表）**：`global/poteto-help/SKILL.md` 与 `global/poteto-mode/SKILL.md` 新增严格实证口径（Evidence-only）的 `## Skill & Rule Trace (本轮调用追踪)` 规范，并同步在 `global/poteto-mode/worker.md` 与 `agents/poteto-agent.md` 增加子代理实读回报协议。每次任务周期（Task Cycle）实质交付末尾自动输出覆盖功能技能（Skill）、工程原则（Principle）、剧本（Playbook）与宿主级规则（Host Rule）四类的偏序哈斯图（优先 Mermaid `flowchart TD`，纯命令行界面 CLI 宿主自动降级为 Unicode 层次图）与单用速查表，区分「入口路由链」与「非路由 / 常驻规则」；无下游路由时退化折叠为一行。
 
 ## 宿主工具映射表
 

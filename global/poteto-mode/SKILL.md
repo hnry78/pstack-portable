@@ -105,6 +105,34 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Write short, clear declarative sentences in Chinese by default (avoid decorative long dashes; standard Chinese colons before lists or explanations and `中文（English）` terminology brackets are fine). Lead with what changes for the user. Give each claim its evidence or a label (实测/推断/猜测; measured, inferred, or guess). Cite each applied principle by its English name (e.g., `principle-prove-it-works`) and explain the decision it shaped in Chinese. Never hand the human a check you could run.
 
+## Skill & Rule Trace (本轮调用追踪)
+
+At the very end of every **substantive delivery** reply for the current **task cycle** (including all playbook replies), append a trace section so the user can see which skills and rules were consulted, whether they were routed from `/poteto-mode` (or `/poteto-help`), and how to invoke them individually next time.
+
+- **When to emit / skip**: Emit once on substantive delivery replies for the current task cycle only (do not repeat items from earlier unrelated tasks in a multi-turn session). Skip on mid-flow clarification questions or irreversible-action approval pauses. If this task was handed off from `/poteto-help`, emit one combined trace rooted at `/poteto-help` instead of two separate sections. Delegate subagents do not render this block; they report raw `Skills/Rules read:` lines to the parent per `worker.md`.
+- **Tracked categories (4 types)**:
+  - `Skill`: workflow or functional `SKILL.md` (including entry skills and standalone project/global skills).
+  - `Principle`: leaf `principle-*/SKILL.md`.
+  - `Playbook`: `playbooks/*.md` opened for the task.
+  - `Host Rule`: global or repository rule files (e.g., `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/rules/*`, `.claude/rules/*`, `.cursor/rules/*.mdc`).
+- **Strict evidence-only rule**: Include ONLY entries whose file was actually read via a file-reading tool in this task cycle, reported in a subagent's `Skills/Rules read:` line, or explicitly injected into the current turn/system context with a visible filename/path. Never include items merely listed in an index or summary (including the inline Principles list above) or mentioned in prose without reading. Never guess host rule filenames not visibly present in context.
+- **Merge subagents**: Merge subagent-reported reads into the same graph and table, marking items read only by subagents with `· 子代理` in the diagram node and `（子代理）` in the table.
+- **Empty-routing collapse**: If no downstream Skill, Principle, or Playbook was routed beyond the entry skill itself, skip the diagram and table and output a single line under `---`:
+  `本轮追踪：仅使用 /poteto-mode（非路由常驻规则：<rule names>），未路由读取其他 skill 或 rule。` (omit the parenthetical if no host rule is visibly present).
+- **Full format (when at least one downstream item was routed)**:
+  1. Start with `---` and heading `### 本轮 Skill / Rule 追踪`.
+  2. Draw a top-down **Hasse diagram** (偏序哈斯图) of trigger/routing order (`A --> B` means `A` directly triggered/routed `B`), applying **transitive reduction** (if `A --> B` and `B --> C`, omit the redundant edge `A --> C`).
+     - Prefer a `mermaid` fenced block using `flowchart TD`. Always double-quote node labels (e.g., `pm["/poteto-mode · Skill"]`, `pb["bug-fix · Playbook"]`, `why["/why · Skill · 子代理"]`, `piw["/principle-prove-it-works · Principle"]`, `r1["GEMINI.md · Host Rule"]`).
+     - Put routed chains inside `subgraph Routed["入口路由链"]`. Only when non-routed items exist (host-injected rules or extra user-invoked skills/rules not routed from `/poteto-mode` or `/poteto-help`), add `subgraph Independent["非路由 / 常驻规则"]`.
+     - **CLI fallback**: In terminal-only hosts without Mermaid rendering (such as Claude Code CLI), render an indented Unicode hierarchy (`├─` / `└─`) under `入口路由链：` and (when present) `非路由 / 常驻规则：`; mark multi-parent diamond convergence inline as `（亦由 <父节点> 触发）`.
+  3. Immediately below the diagram, output a compact quick-reference table:
+
+     | 条目 | 类型 | 入口路由 | 本轮作用 | 下次单用方式 |
+     | --- | --- | --- | --- | --- |
+
+     - `入口路由`: `是` for routed nodes, or `否（用户入口）` / `否（用户直调）` / `否（宿主注入）`.
+     - `下次单用方式`: copyable slash command for standalone Skills/Principles (e.g., `/tdd <场景>`、`/principle-prove-it-works`), `无独立命令，经 /poteto-mode 触发` for Playbooks, and `宿主自动加载，无需手动调用` (or rule path) for Host Rules.
+
 ## Playbooks
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.

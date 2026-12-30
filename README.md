@@ -122,6 +122,8 @@ $explicitOnly = $skillFiles | Select-String -Pattern '^disable-model-invocation:
 | 代码审查与指标核查 | `/interrogate`、`/blast-radius`、`/tdd`、`/benchmark-checklist` | 对抗式评审 diff、排查外溢风险、测试先行、校验性能数据 |
 | 写文档与去 AI 腔 | `/technical-writing`、`/unslop` | 按规范编写 README、RFC、PR 描述与提交信息（commit message），清除文字里的 AI 腔 |
 
+`/poteto-help` 与 `/poteto-mode` 在每次任务周期实质交付末尾会自动附上本轮实读的 Skill / Rule 偏序哈斯图（优先 Mermaid，CLI 宿主降级为纯文本树）与单用速查表，标注每项是否由入口路由及下次单独调用的 `/命令`；若本轮未路由其他下游条目，则退化折叠为一行说明。
+
 ## 延伸阅读
 
 本页只涵盖仓库结构、安装方式与常用入口，详细适配细节与全量索引见以下文档：

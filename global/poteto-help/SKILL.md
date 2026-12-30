@@ -166,6 +166,33 @@ For a run that drifts, [`references/prompting.md`](references/prompting.md) has 
 
 Lead with the answer in concise Chinese (including any skill map or comparison table). Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits (written in Chinese by default, keeping slash commands like `/poteto-mode` in English), then the link to that file. Keep it short unless the user asked for the whole map.
 
+## Skill & Rule Trace (本轮调用追踪)
+
+At the very end of every **substantive delivery** reply for the current **task cycle**, append a trace section showing which skills and rules were consulted, whether they were routed from `/poteto-help`, and how to invoke them individually next time.
+
+- **When to emit / skip**: Emit once at the end of a substantive answer for the current task cycle. Skip on mid-flow clarification questions (such as the initial 5-option picker). If a work request hands off to `/poteto-mode`, do not emit a separate `/poteto-help` trace; let the final `/poteto-mode` delivery emit one unified trace rooted at `/poteto-help --> /poteto-mode`.
+- **Tracked categories (4 types)**:
+  - `Skill`: workflow or functional `SKILL.md` (including `/poteto-help` and any skill opened before quoting/recommending).
+  - `Principle`: leaf `principle-*/SKILL.md`.
+  - `Playbook`: `poteto-mode/playbooks/*.md` if opened.
+  - `Host Rule`: global or repository rule files (e.g., `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.agents/rules/*`, `.claude/rules/*`, `.cursor/rules/*.mdc`).
+- **Strict evidence-only rule**: Include ONLY entries whose file was genuinely read via a file-reading tool in this task cycle or explicitly injected into the current turn/system context with a visible filename/path. Never list skills merely named in this file's lookup table or mentioned in prose without opening their source file. Never guess host rule filenames not visibly present in context.
+- **Empty-routing collapse**: If no downstream Skill, Principle, or Playbook was read beyond `/poteto-help` itself, skip the diagram and table and output a single line under `---`:
+  `本轮追踪：仅使用 /poteto-help（非路由常驻规则：<rule names>），未路由读取其他 skill 或 rule。` (omit the parenthetical if no host rule is visibly present).
+- **Full format (when at least one downstream item was read)**:
+  1. Start with `---` and heading `### 本轮 Skill / Rule 追踪`.
+  2. Draw a top-down **Hasse diagram** (偏序哈斯图) of trigger/routing order (`A --> B` means `A` directly triggered/routed `B`), applying **transitive reduction** (if `A --> B` and `B --> C`, omit the redundant edge `A --> C`).
+     - Prefer a `mermaid` fenced block using `flowchart TD`. Always double-quote node labels (e.g., `ph["/poteto-help · Skill"]`, `int["/interrogate · Skill"]`, `r1["GEMINI.md · Host Rule"]`).
+     - Put routed chains inside `subgraph Routed["入口路由链"]`. Only when non-routed items exist (host-injected rules or extra user-invoked skills/rules not routed from `/poteto-help`), add `subgraph Independent["非路由 / 常驻规则"]`.
+     - **CLI fallback**: In terminal-only hosts without Mermaid rendering (such as Claude Code CLI), render an indented Unicode hierarchy (`├─` / `└─`) under `入口路由链：` and (when present) `非路由 / 常驻规则：`; mark multi-parent diamond convergence inline as `（亦由 <父节点> 触发）`.
+  3. Immediately below the diagram, output a compact quick-reference table:
+
+     | 条目 | 类型 | 入口路由 | 本轮作用 | 下次单用方式 |
+     | --- | --- | --- | --- | --- |
+
+     - `入口路由`: `是` for routed nodes, or `否（用户入口）` / `否（用户直调）` / `否（宿主注入）`.
+     - `下次单用方式`: copyable slash command for standalone Skills/Principles (e.g., `/interrogate <分支或改动>`), `无独立命令，经 /poteto-mode 触发` for Playbooks, and `宿主自动加载，无需手动调用` (or rule path) for Host Rules.
+
 ## Output language (中文输出约束)
 
 - Respond to the user in natural, concise Chinese for all explanations, analyses, plans, summaries, and reports.
