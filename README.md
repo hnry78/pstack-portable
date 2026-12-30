@@ -1,4 +1,4 @@
-# pstack-portable
+# poteto-skills-Chinese
 
 本仓库基于 [cursor/plugins 中的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 移除 Cursor 绑定，并完成中文输出与跨宿主（cross-harness）适配，供 Antigravity、Claude Code 与 DeepSeek Harness 使用。全仓包含 57 个 skill，所有子代理默认以 `inherit-parent` 复用当前对话模型。全部 `SKILL.md` 均设置了 `disable-model-invocation: true`，不会在普通对话中自动触发。
 
